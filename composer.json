@@ -1,0 +1,23 @@
+{
+    "name": "jobsaas/app",
+    "description": "AI-Powered Job Application SaaS",
+    "type": "project",
+    "require": {
+        "php": ">=8.0",
+        "vlucas/phpdotenv": "^5.6",
+        "tecnickcom/tcpdf": "^6.7",
+        "smalot/pdfparser": "^2.10"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        },
+        "files": [
+            "app/Helpers/functions.php"
+        ]
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}

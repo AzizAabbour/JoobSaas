@@ -1,0 +1,43 @@
+# ===========================================
+# JobSaaS Root .htaccess
+# ===========================================
+# Blocks access to sensitive files and routes
+# all traffic to public/index.php
+
+# Prevent directory listing
+Options -Indexes
+
+# Enable rewrite engine
+RewriteEngine On
+
+# Block access to sensitive files
+<FilesMatch "^\.env$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<FilesMatch "^composer\.(json|lock)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Block access to sensitive directories
+RewriteRule ^app/ - [F,L]
+RewriteRule ^config/ - [F,L]
+RewriteRule ^database/ - [F,L]
+RewriteRule ^routes/ - [F,L]
+RewriteRule ^storage/ - [F,L]
+RewriteRule ^vendor/ - [F,L]
+RewriteRule ^views/ - [F,L]
+RewriteRule ^bootstrap\.php$ - [F,L]
+
+# Allow access to public directory assets (CSS, JS, images)
+RewriteRule ^public/css/ - [L]
+RewriteRule ^public/js/ - [L]
+RewriteRule ^public/images/ - [L]
+RewriteRule ^public/fonts/ - [L]
+
+# Route everything else through public/index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ public/index.php [QSA,L]
