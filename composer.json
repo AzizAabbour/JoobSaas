@@ -4,9 +4,10 @@
     "type": "project",
     "require": {
         "php": ">=8.0",
-        "vlucas/phpdotenv": "^5.6",
+        "google/apiclient": "2.15",
+        "smalot/pdfparser": "^2.10",
         "tecnickcom/tcpdf": "^6.7",
-        "smalot/pdfparser": "^2.10"
+        "vlucas/phpdotenv": "^5.6"
     },
     "autoload": {
         "psr-4": {

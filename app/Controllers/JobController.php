@@ -28,13 +28,12 @@ class JobController extends BaseController
         $stmt->execute([$userId]);
         $jobs = $stmt->fetchAll();
 
-        // Fetch applications scores to show in index
-        $appStmt = $this->db()->prepare("SELECT job_id, match_score, status FROM applications WHERE user_id = ?");
+        // Fetch applications to show status in index
+        $appStmt = $this->db()->prepare("SELECT job_id, status FROM applications WHERE user_id = ?");
         $appStmt->execute([$userId]);
         $apps = [];
         foreach ($appStmt->fetchAll() as $app) {
             $apps[$app['job_id']] = [
-                'score' => $app['match_score'],
                 'status' => $app['status']
             ];
         }

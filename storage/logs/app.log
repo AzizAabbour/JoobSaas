@@ -1,0 +1,4 @@
+[2026-07-01 16:50:59] [INFO] CV uploaded and text extracted for user 1 {"cv_path":"cv_1_1782921059.pdf"}
+[2026-07-01 16:51:13] [ERROR] Profile update failed: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'address' in 'field list'
+[2026-07-01 16:57:35] [ERROR] Profile update failed: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'address' in 'field list'
+[2026-07-01 16:57:53] [INFO] CV uploaded and text extracted for user 1 {"cv_path":"cv_1_1782921472.pdf"}

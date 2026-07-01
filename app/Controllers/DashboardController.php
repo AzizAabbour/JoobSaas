@@ -65,11 +65,12 @@ class DashboardController extends BaseController
         // Fetch match score distribution
         $scoreStmt = $this->db()->prepare("
             SELECT 
-                SUM(CASE WHEN match_score < 50 THEN 1 ELSE 0 END) as low,
-                SUM(CASE WHEN match_score >= 50 AND match_score < 80 THEN 1 ELSE 0 END) as mid,
-                SUM(CASE WHEN match_score >= 80 THEN 1 ELSE 0 END) as high
-            FROM applications 
-            WHERE user_id = ?
+                SUM(CASE WHEN j.match_score < 50 THEN 1 ELSE 0 END) as low,
+                SUM(CASE WHEN j.match_score >= 50 AND j.match_score < 80 THEN 1 ELSE 0 END) as mid,
+                SUM(CASE WHEN j.match_score >= 80 THEN 1 ELSE 0 END) as high
+            FROM applications a
+            JOIN jobs j ON a.job_id = j.id
+            WHERE a.user_id = ?
         ");
         $scoreStmt->execute([$userId]);
         $scoreDist = $scoreStmt->fetch();

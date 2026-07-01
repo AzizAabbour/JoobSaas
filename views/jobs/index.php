@@ -47,13 +47,8 @@
                                 </span>
                             </td>
                             <td>
-                                <?php if (isset($apps[$job['id']]['score'])): ?>
-                                    <?php $score = $apps[$job['id']]['score']; ?>
-                                    <?php if ($score > 0): ?>
-                                        <span class="badge badge-pill <?= get_match_score_badge_class($score) ?>"><?= $score ?>% Match</span>
-                                    <?php else: ?>
-                                        <span class="text-muted">Not calculated</span>
-                                    <?php endif; ?>
+                                <?php if ($job['match_score'] > 0): ?>
+                                    <span class="badge <?= get_match_score_badge_class((int)$job['match_score']) ?>"><?= round($job['match_score']) ?>% Match</span>
                                 <?php else: ?>
                                     <span class="text-muted">Not calculated</span>
                                 <?php endif; ?>

@@ -35,6 +35,10 @@ if (file_exists($envFile)) {
     die('.env file not found. Copy .env.example to .env and configure it.');
 }
 
+// Define application constants from environment
+define('APP_URL', rtrim($_ENV['APP_URL'] ?? 'http://localhost:8000', '/'));
+define('APP_DEBUG', ($_ENV['APP_DEBUG'] ?? 'false') === 'true');
+
 // Set error handling based on environment
 $isDebug = ($_ENV['APP_DEBUG'] ?? 'false') === 'true';
 if ($isDebug) {

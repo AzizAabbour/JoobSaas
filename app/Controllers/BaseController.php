@@ -96,11 +96,11 @@ class BaseController
             return null;
         }
 
-        $stmt = $this->db()->prepare("SELECT id, username, email FROM users WHERE id = ?");
+        $stmt = $this->db()->prepare("SELECT id, name, email FROM users WHERE id = ?");
         $stmt->execute([$_SESSION['user_id']]);
         $user = $stmt->fetch();
         if ($user) {
-            $user['name'] = $user['username']; // compatibility
+            $user['username'] = $user['name']; // compatibility alias for views
         }
         return $user;
     }

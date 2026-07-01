@@ -1,72 +1,68 @@
-<div class="row mb-4">
-    <div class="col-md-8">
-        <h1 class="text-white">Welcome back, <?= e($_SESSION['username']) ?></h1>
-        <p class="text-muted">Here is the current state of your job application pipeline.</p>
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h1>Dashboard</h1>
+        <p>Welcome back, <?= e($user['name'] ?? '') ?>. Here's your pipeline overview.</p>
     </div>
-    <div class="col-md-4 text-md-end">
-        <a href="<?= url('jobs/create') ?>" class="btn btn-gradient-primary rounded-pill px-4">
-            <i class="bi bi-plus-circle me-1"></i> Add / Import Job
+    <div>
+        <a href="<?= url('jobs/create') ?>" class="btn btn-gradient-primary">
+            <i class="bi bi-plus me-1"></i> Add Job
         </a>
     </div>
 </div>
 
-<!-- Metrics Cards Row -->
+<!-- Metrics Cards -->
 <div class="row mb-4">
-    <!-- Total Jobs -->
     <div class="col-md-3 col-sm-6">
-        <div class="glass-card hover-effect p-3 mb-3">
+        <div class="glass-card hover-effect">
             <div class="d-flex justify-content-between align-items-center">
                 <div>
-                    <span class="text-muted small d-block">Jobs Tracked</span>
-                    <span class="stat-value"><?= $stats['total_jobs'] ?></span>
+                    <div class="text-muted small mb-1">Jobs Tracked</div>
+                    <div class="stat-value"><?= $stats['total_jobs'] ?></div>
                 </div>
-                <div class="avatar-circle bg-opacity-20" style="background: rgba(99,102,241,0.15); color: #6366f1;">
-                    <i class="bi bi-briefcase fs-4"></i>
+                <div class="stat-icon" style="background: var(--accent-light); color: var(--accent);">
+                    <i class="bi bi-briefcase"></i>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Ready Apps -->
     <div class="col-md-3 col-sm-6">
-        <div class="glass-card hover-effect p-3 mb-3">
+        <div class="glass-card hover-effect">
             <div class="d-flex justify-content-between align-items-center">
                 <div>
-                    <span class="text-muted small d-block">Ready to Send</span>
-                    <span class="stat-value"><?= $stats['ready_apps'] ?></span>
+                    <div class="text-muted small mb-1">Ready to Send</div>
+                    <div class="stat-value"><?= $stats['ready_apps'] ?></div>
                 </div>
-                <div class="avatar-circle bg-opacity-20" style="background: rgba(16,185,129,0.15); color: #10b981;">
-                    <i class="bi bi-check2-circle fs-4"></i>
+                <div class="stat-icon" style="background: var(--success-bg); color: var(--success);">
+                    <i class="bi bi-check2-circle"></i>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Sent Apps -->
     <div class="col-md-3 col-sm-6">
-        <div class="glass-card hover-effect p-3 mb-3">
+        <div class="glass-card hover-effect">
             <div class="d-flex justify-content-between align-items-center">
                 <div>
-                    <span class="text-muted small d-block">Applications Sent</span>
-                    <span class="stat-value"><?= $stats['sent_apps'] ?></span>
+                    <div class="text-muted small mb-1">Applications Sent</div>
+                    <div class="stat-value"><?= $stats['sent_apps'] ?></div>
                 </div>
-                <div class="avatar-circle bg-opacity-20" style="background: rgba(6,182,212,0.15); color: #06b6d4;">
-                    <i class="bi bi-telegram fs-4"></i>
+                <div class="stat-icon" style="background: var(--info-bg); color: var(--info);">
+                    <i class="bi bi-send"></i>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Interviews / Matches -->
     <div class="col-md-3 col-sm-6">
-        <div class="glass-card hover-effect p-3 mb-3">
+        <div class="glass-card hover-effect">
             <div class="d-flex justify-content-between align-items-center">
                 <div>
-                    <span class="text-muted small d-block">Avg Compatibility</span>
-                    <span class="stat-value"><?= $stats['avg_score'] ?>%</span>
+                    <div class="text-muted small mb-1">Avg Match</div>
+                    <div class="stat-value"><?= $stats['avg_score'] ?>%</div>
                 </div>
-                <div class="avatar-circle bg-opacity-20" style="background: rgba(236,72,153,0.15); color: #ec4899;">
-                    <i class="bi bi-activity fs-4"></i>
+                <div class="stat-icon" style="background: var(--warning-bg); color: var(--warning);">
+                    <i class="bi bi-graph-up"></i>
                 </div>
             </div>
         </div>
@@ -74,16 +70,16 @@
 </div>
 
 <div class="row">
-    <!-- Recent Jobs Tracker -->
+    <!-- Recent Jobs -->
     <div class="col-lg-8">
-        <div class="glass-card mb-4" style="min-height: 400px;">
+        <div class="glass-card">
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h4 class="text-white mb-0">Recent Job Opportunities</h4>
-                <a href="<?= url('jobs') ?>" class="text-gradient-primary text-decoration-none small">View Board <i class="bi bi-arrow-right"></i></a>
+                <h4 class="mb-0">Recent Jobs</h4>
+                <a href="<?= url('jobs') ?>" class="small">View all <i class="bi bi-arrow-right"></i></a>
             </div>
             
             <div class="table-responsive">
-                <table class="table glass-table table-hover mb-0" style="font-size: 0.95rem;">
+                <table class="table glass-table table-hover mb-0">
                     <thead>
                         <tr>
                             <th>Job Title</th>
@@ -96,6 +92,7 @@
                         <?php if (empty($recentJobs)): ?>
                             <tr>
                                 <td colspan="4" class="text-center text-muted py-5">
+                                    <i class="bi bi-inbox d-block mb-2" style="font-size:1.5rem; opacity:0.4;"></i>
                                     No jobs tracked yet. Import a job to get started.
                                 </td>
                             </tr>
@@ -103,28 +100,28 @@
                             <?php foreach ($recentJobs as $job): ?>
                                 <tr>
                                     <td>
-                                        <a href="<?= url('jobs/' . $job['id']) ?>" class="text-white text-decoration-none hover-white font-weight-500">
+                                        <a href="<?= url('jobs/' . $job['id']) ?>" class="text-decoration-none" style="color:var(--text-primary); font-weight:500;">
                                             <?= e($job['title']) ?>
                                         </a>
                                     </td>
-                                    <td><?= e($job['company_name'] ?: 'Unassigned') ?></td>
+                                    <td><?= e($job['company_name'] ?: '—') ?></td>
                                     <td>
                                         <?php if ($job['match_score'] > 0): ?>
-                                            <span class="badge badge-pill <?= get_match_score_badge_class($job['match_score']) ?>"><?= $job['match_score'] ?>%</span>
+                                            <span class="badge <?= $job['match_score'] >= 80 ? 'bg-success' : ($job['match_score'] >= 50 ? 'bg-warning' : 'bg-secondary') ?>"><?= $job['match_score'] ?>%</span>
                                         <?php else: ?>
-                                            <span class="text-muted">-</span>
+                                            <span class="text-muted">—</span>
                                         <?php endif; ?>
                                     </td>
                                     <td>
                                         <?php 
-                                        $status = $job['app_status'] ?: 'pending';
+                                        $status = $job['app_status'] ?: 'new';
                                         $badge = 'bg-secondary';
                                         if ($status === 'sent') $badge = 'bg-info';
                                         if ($status === 'approved') $badge = 'bg-success';
                                         if ($status === 'replied_positive') $badge = 'bg-success';
                                         if ($status === 'replied_negative') $badge = 'bg-danger';
                                         ?>
-                                        <span class="badge bg-opacity-75 <?= $badge ?> text-capitalize"><?= str_replace('_', ' ', $status) ?></span>
+                                        <span class="badge <?= $badge ?>"><?= str_replace('_', ' ', $status) ?></span>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
@@ -135,14 +132,17 @@
         </div>
     </div>
 
-    <!-- Activity Stream / Logs Timeline -->
+    <!-- Activity Stream -->
     <div class="col-lg-4">
-        <div class="glass-card mb-4" style="min-height: 400px;">
-            <h4 class="text-white mb-3">Activity Stream</h4>
+        <div class="glass-card">
+            <h4 class="mb-3">Activity</h4>
             
             <div class="activity-timeline">
                 <?php if (empty($activityLogs)): ?>
-                    <p class="text-muted text-center py-5">No recent actions logged.</p>
+                    <div class="text-center text-muted py-5">
+                        <i class="bi bi-clock-history d-block mb-2" style="font-size:1.5rem; opacity:0.4;"></i>
+                        <p class="small mb-0">No recent activity</p>
+                    </div>
                 <?php else: ?>
                     <?php foreach ($activityLogs as $log): ?>
                         <?php 
@@ -153,8 +153,8 @@
                         ?>
                         <div class="timeline-item">
                             <div class="timeline-marker <?= $markerClass ?>"></div>
-                            <h6 class="text-white mb-0" style="font-size: 0.9rem;"><?= e($log['message']) ?></h6>
-                            <span class="text-muted small" style="font-size: 0.78rem;">
+                            <div style="font-size: 13px; font-weight: 500; color: var(--text-primary);"><?= e($log['message']) ?></div>
+                            <span class="text-muted" style="font-size: 11px;">
                                 <i class="bi bi-clock me-1"></i>
                                 <?= date('h:i A, M j', strtotime($log['created_at'])) ?>
                             </span>
